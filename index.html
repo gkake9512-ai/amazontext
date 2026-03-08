@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon完全攻略テキスト</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF9900;
+    --orange-dark: #e68a00;
+    --orange-light: #FFB84D;
+    --navy: #0D1B2A;
+    --navy2: #131A22;
+    --slate: #1C2B3A;
+    --slate2: #243447;
+    --text: #E8EDF2;
+    --text-muted: #8A9BB0;
+    --green: #4ADE80;
+    --red: #F87171;
+    --blue: #60A5FA;
+    --card-bg: #192535;
+    --border: rgba(255,153,0,0.15);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* BG texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 20%, rgba(255,153,0,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(96,165,250,0.04) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,27,42,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex; align-items: center; gap: 20px;
+    height: 60px;
+  }
+  .logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 18px; font-weight: 700;
+    color: var(--orange);
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+  }
+  .logo span { color: var(--text); font-weight: 400; }
+  .header-sep { flex: 1; }
+  .difficulty-bar {
+    display: flex; gap: 6px; align-items: center;
+  }
+  .diff-label { font-size: 11px; color: var(--text-muted); margin-right: 4px; }
+  .diff-btn {
+    padding: 5px 14px; border-radius: 20px; border: 1.5px solid transparent;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    transition: all 0.2s;
+  }
+  .diff-btn.basic { border-color: var(--green); color: var(--green); background: transparent; }
+  .diff-btn.basic.active { background: var(--green); color: var(--navy); }
+  .diff-btn.standard { border-color: var(--orange); color: var(--orange); background: transparent; }
+  .diff-btn.standard.active { background: var(--orange); color: var(--navy); }
+  .diff-btn.advanced { border-color: var(--red); color: var(--red); background: transparent; }
+  .diff-btn.advanced.active { background: var(--red); color: white; }
+
+  /* ===== LAYOUT ===== */
+  .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: calc(100vh - 60px);
+    position: relative; z-index: 1;
+  }
+
+  /* ===== SIDEBAR ===== */
+  aside {
+    background: var(--navy2);
+    border-right: 1px solid var(--border);
+    padding: 20px 0;
+    position: sticky; top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+  .sidebar-title {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    color: var(--text-muted); padding: 0 20px 12px;
+    text-transform: uppercase;
+  }
+  .chapter-item {
+    padding: 11px 20px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 12px;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+    font-size: 13px;
+  }
+  .chapter-item:hover { background: rgba(255,153,0,0.07); }
+  .chapter-item.active {
+    background: rgba(255,153,0,0.12);
+    border-left-color: var(--orange);
+    color: var(--orange);
+  }
+  .chapter-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; font-weight: 700;
+    color: var(--text-muted); min-width: 22px;
+  }
+  .chapter-item.active .chapter-num { color: var(--orange-light); }
+  .chapter-name { line-height: 1.4; }
+  .chapter-badge {
+    margin-left: auto;
+    font-size: 10px; padding: 2px 7px;
+    border-radius: 10px; font-weight: 700;
+    background: rgba(74,222,128,0.15); color: var(--green);
+  }
+  .chapter-badge.done { background: rgba(74,222,128,0.2); }
+
+  /* ===== MAIN ===== */
+  main {
+    padding: 32px;
+    max-width: 860px;
+  }
+
+  /* ===== SCREEN: HOME ===== */
+  .home-hero {
+    text-align: center; padding: 60px 20px;
+  }
+  .home-hero h1 {
+    font-size: 48px; font-weight: 900; line-height: 1.1;
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-light) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 16px;
+  }
+  .home-hero p { color: var(--text-muted); font-size: 16px; line-height: 1.8; max-width: 480px; margin: 0 auto 40px; }
+  .chapter-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px; margin-top: 8px;
+  }
+  .chapter-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+    cursor: pointer; transition: all 0.25s;
+    text-align: left;
+  }
+  .chapter-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(255,153,0,0.12);
+  }
+  .cc-num { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--orange); margin-bottom: 8px; }
+  .cc-title { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+  .cc-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ===== SCREEN: LESSON ===== */
+  .lesson-wrap { animation: fadeUp 0.35s ease; }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform: translateY(0); } }
+  
+  .lesson-header {
+    display: flex; align-items: flex-start; gap: 16px; margin-bottom: 32px;
+  }
+  .lesson-chapter-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; color: var(--orange);
+    background: rgba(255,153,0,0.1);
+    border: 1px solid rgba(255,153,0,0.3);
+    border-radius: 6px; padding: 4px 10px;
+    white-space: nowrap; margin-top: 4px;
+  }
+  .lesson-title { font-size: 28px; font-weight: 900; line-height: 1.2; }
+  .lesson-title span { color: var(--orange); }
+  
+  .tab-bar {
+    display: flex; gap: 0; margin-bottom: 28px;
+    border-bottom: 2px solid var(--border);
+  }
+  .tab {
+    padding: 11px 24px; font-size: 13px; font-weight: 700;
+    color: var(--text-muted); cursor: pointer; transition: all 0.2s;
+    border-bottom: 3px solid transparent; margin-bottom: -2px;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--orange); border-bottom-color: var(--orange); }
+  
+  /* ===== CONTENT BLOCKS ===== */
+  .content-section { margin-bottom: 32px; }
+  .section-title {
+    font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--orange);
+    margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, rgba(255,153,0,0.3), transparent);
+  }
+  
+  .info-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px;
+    margin-bottom: 12px; line-height: 1.8; font-size: 14px;
+  }
+  .info-card p { margin-bottom: 8px; }
+  .info-card p:last-child { margin-bottom: 0; }
+  
+  .table-wrap { overflow-x: auto; margin-bottom: 20px; }
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 13px;
+  }
+  th {
+    background: rgba(255,153,0,0.15);
+    color: var(--orange); font-weight: 700;
+    padding: 10px 14px; text-align: left;
+    border-bottom: 2px solid rgba(255,153,0,0.3);
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: var(--text);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,153,0,0.04); }
+  
+  .highlight-box {
+    border-left: 4px solid var(--orange);
+    background: rgba(255,153,0,0.08);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin-bottom: 16px; font-size: 14px; line-height: 1.8;
+  }
+  .highlight-box strong { color: var(--orange-light); }
+  
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .tag {
+    padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
+    border: 1.5px solid;
+  }
+  .tag.orange { border-color: var(--orange); color: var(--orange); background: rgba(255,153,0,0.08); }
+  .tag.blue { border-color: var(--blue); color: var(--blue); background: rgba(96,165,250,0.08); }
+  .tag.green { border-color: var(--green); color: var(--green); background: rgba(74,222,128,0.08); }
+  .tag.red { border-color: var(--red); color: var(--red); background: rgba(248,113,113,0.08); }
+
+  /* ===== QUIZ ===== */
+  .quiz-wrap { animation: fadeUp 0.35s ease; }
+  .quiz-progress {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 28px;
+  }
+  .progress-bar {
+    flex: 1; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--orange), var(--orange-light));
+    border-radius: 3px; transition: width 0.4s ease;
+  }
+  .progress-text { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+  .score-display { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--green); font-weight: 700; }
+
+  .question-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px;
+    margin-bottom: 20px;
+  }
+  .diff-tag {
+    display: inline-block; padding: 3px 10px;
+    border-radius: 5px; font-size: 10px; font-weight: 700;
+    margin-bottom: 14px; letter-spacing: 1px;
+  }
+  .diff-tag.basic { background: rgba(74,222,128,0.15); color: var(--green); }
+  .diff-tag.standard { background: rgba(255,153,0,0.15); color: var(--orange); }
+  .diff-tag.advanced { background: rgba(248,113,113,0.15); color: var(--red); }
+  
+  .question-text {
+    font-size: 16px; font-weight: 700; line-height: 1.7; margin-bottom: 24px;
+  }
+  .choices { display: flex; flex-direction: column; gap: 10px; }
+  .choice-btn {
+    background: rgba(255,255,255,0.03);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: 14px 18px;
+    text-align: left; cursor: pointer; transition: all 0.2s;
+    font-size: 14px; color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--orange); background: rgba(255,153,0,0.08);
+  }
+  .choice-btn.correct {
+    border-color: var(--green); background: rgba(74,222,128,0.12);
+    color: var(--green);
+  }
+  .choice-btn.wrong {
+    border-color: var(--red); background: rgba(248,113,113,0.12);
+    color: var(--red);
+  }
+  .choice-btn.reveal-correct {
+    border-color: var(--green); background: rgba(74,222,128,0.08);
+    color: var(--green);
+  }
+  .choice-letter {
+    font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  
+  .answer-feedback {
+    margin-top: 18px; padding: 16px 18px;
+    border-radius: 10px; font-size: 14px; line-height: 1.7;
+    animation: fadeUp 0.3s ease;
+  }
+  .answer-feedback.correct { background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.3); }
+  .answer-feedback.wrong { background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.3); }
+  .feedback-icon { font-size: 18px; margin-bottom: 6px; }
+  .feedback-exp { color: var(--text-muted); margin-top: 6px; font-size: 13px; }
+  
+  .quiz-nav {
+    display: flex; gap: 12px; margin-top: 12px;
+  }
+  .btn {
+    padding: 12px 28px; border-radius: 10px; border: none;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif; transition: all 0.2s;
+  }
+  .btn-primary {
+    background: var(--orange); color: var(--navy);
+  }
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent; color: var(--text-muted);
+    border: 1.5px solid rgba(255,255,255,0.15);
+  }
+  .btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+
+  /* ===== RESULT ===== */
+  .result-wrap {
+    text-align: center; padding: 60px 20px; animation: fadeUp 0.4s ease;
+  }
+  .result-ring {
+    width: 140px; height: 140px; border-radius: 50%;
+    background: conic-gradient(var(--orange) 0%, var(--orange) var(--pct), rgba(255,255,255,0.1) var(--pct));
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 28px;
+    position: relative;
+  }
+  .result-ring::before {
+    content: ''; position: absolute;
+    width: 110px; height: 110px; border-radius: 50%;
+    background: var(--navy);
+  }
+  .result-score {
+    position: relative; z-index: 1;
+    font-family: 'Space Mono', monospace; font-size: 32px; font-weight: 700;
+    color: var(--orange);
+  }
+  .result-title { font-size: 24px; font-weight: 900; margin-bottom: 8px; }
+  .result-sub { color: var(--text-muted); font-size: 15px; margin-bottom: 32px; }
+  .result-breakdown {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; max-width: 400px; margin: 0 auto 28px;
+    text-align: left;
+  }
+  .breakdown-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px;
+  }
+  .breakdown-row:last-child { border-bottom: none; }
+  .bd-correct { color: var(--green); font-weight: 700; }
+  .bd-wrong { color: var(--red); font-weight: 700; }
+  
+  /* ===== DIFFICULTY HIDDEN CONTENT ===== */
+  .diff-section { display: none; }
+  .diff-section.visible { display: block; }
+
+  /* scroll */
+  aside::-webkit-scrollbar { width: 4px; }
+  aside::-webkit-scrollbar-track { background: transparent; }
+  aside::-webkit-scrollbar-thumb { background: rgba(255,153,0,0.2); border-radius: 2px; }
+
+  /* ===== MOBILE BOTTOM NAV ===== */
+  .mobile-bottom-nav {
+    display: none;
+  }
+
+  /* ===== MOBILE DRAWER ===== */
+  .drawer-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+  }
+  .drawer-overlay.open { display: block; }
+  .drawer {
+    position: fixed; left: 0; top: 0; bottom: 0;
+    width: 80%; max-width: 300px;
+    background: var(--navy2);
+    border-right: 1px solid var(--border);
+    z-index: 201;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+    padding: 20px 0;
+    padding-top: 72px;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-close {
+    position: absolute; top: 16px; right: 16px;
+    background: rgba(255,255,255,0.08); border: none;
+    color: var(--text); width: 36px; height: 36px;
+    border-radius: 50%; font-size: 18px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ===== HAMBURGER ===== */
+  .hamburger {
+    display: none;
+    background: none; border: none;
+    color: var(--text); cursor: pointer;
+    padding: 8px; border-radius: 8px;
+    flex-direction: column; gap: 5px;
+  }
+  .hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--text); border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    /* Hide desktop sidebar */
+    aside { display: none; }
+
+    /* Single column layout */
+    .layout {
+      grid-template-columns: 1fr;
+    }
+
+    /* Header: smaller */
+    header {
+      padding: 0 16px;
+      height: 54px;
+    }
+    .logo { font-size: 15px; }
+    .diff-label { display: none; }
+    .diff-btn { padding: 4px 10px; font-size: 11px; }
+    .hamburger { display: flex; }
+
+    /* Main padding */
+    main {
+      padding: 20px 16px;
+      padding-bottom: 90px; /* space for bottom nav */
+    }
+
+    /* Home hero */
+    .home-hero { padding: 32px 8px; }
+    .home-hero h1 { font-size: 30px; }
+    .home-hero p { font-size: 14px; }
+    .chapter-grid { grid-template-columns: 1fr; }
+
+    /* Lesson */
+    .lesson-title { font-size: 20px; }
+    .lesson-header { gap: 10px; }
+    .tab { padding: 10px 16px; font-size: 12px; }
+
+    /* Question card */
+    .question-card { padding: 18px 16px; }
+    .question-text { font-size: 15px; }
+    .choice-btn { padding: 12px 14px; font-size: 13px; }
+
+    /* Tables: horizontal scroll */
+    table { font-size: 12px; }
+    th, td { padding: 8px 10px; }
+
+    /* Quiz nav: stack */
+    .quiz-nav { flex-wrap: wrap; }
+    .btn { padding: 12px 20px; font-size: 13px; }
+
+    /* Result */
+    .result-wrap { padding: 32px 12px; }
+    .result-title { font-size: 20px; }
+
+    /* Bottom Nav */
+    .mobile-bottom-nav {
+      display: flex;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(13,27,42,0.97);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      z-index: 150;
+      height: 64px;
+      align-items: stretch;
+    }
+    .bnav-item {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 3px; cursor: pointer; transition: all 0.2s;
+      border: none; background: none; color: var(--text-muted);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 10px; font-weight: 700;
+      padding: 0;
+    }
+    .bnav-item:active { background: rgba(255,153,0,0.08); }
+    .bnav-item.active { color: var(--orange); }
+    .bnav-icon { font-size: 20px; line-height: 1; }
+
+    /* Difficulty bar on mobile: compact */
+    .difficulty-bar { gap: 4px; }
+  }
+
+  @media (max-width: 380px) {
+    .diff-btn { padding: 4px 8px; font-size: 10px; }
+    .home-hero h1 { font-size: 26px; }
+  }
+
+  /* ===== モバイル追加強化 ===== */
+  @media (max-width: 768px) {
+    /* タップターゲットを44px以上に */
+    .chapter-item { min-height: 48px; padding: 12px 20px; }
+    .diff-btn { min-height: 36px; }
+    .choice-btn { min-height: 52px; }
+    .btn { min-height: 48px; padding: 13px 20px; width: 100%; }
+    .quiz-nav { flex-direction: column; }
+    .btn-secondary { order: 2; }
+    .btn-primary { order: 1; }
+
+    /* タブバーのスクロール対応 */
+    .tab-bar { overflow-x: auto; -webkit-overflow-scrolling: touch; flex-wrap: nowrap; padding-bottom: 0; }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab { white-space: nowrap; flex-shrink: 0; }
+
+    /* テーブルのスクロール強化 */
+    .table-wrap { 
+      overflow-x: auto; 
+      -webkit-overflow-scrolling: touch;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .table-wrap::after {
+      content: '← スクロールできます →';
+      display: block;
+      text-align: center;
+      font-size: 10px;
+      color: var(--text-muted);
+      padding: 4px;
+    }
+    table { min-width: 480px; }
+    th, td { white-space: nowrap; padding: 10px 12px; }
+
+    /* カードの余白調整 */
+    .info-card { padding: 16px 14px; font-size: 13px; }
+    .highlight-box { padding: 12px 14px; font-size: 13px; }
+
+    /* ホーム画面の章カード */
+    .chapter-card { padding: 16px; }
+    .cc-title { font-size: 14px; }
+
+    /* 結果画面 */
+    .result-breakdown { max-width: 100%; }
+
+    /* セーフエリア対応（iPhone等のノッチ・ホームバー） */
+    main { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+    .mobile-bottom-nav { padding-bottom: env(safe-area-inset-bottom); height: calc(64px + env(safe-area-inset-bottom)); }
+
+    /* フォントサイズ最小値 */
+    body { font-size: 14px; -webkit-text-size-adjust: 100%; }
+
+    /* クイズ進捗バー */
+    .quiz-progress { flex-wrap: wrap; gap: 8px; }
+
+    /* ドロワー内の章アイテム */
+    #drawer-chapters .chapter-item { min-height: 48px; }
+  }
+
+  /* ===== PROGRESS / DASHBOARD ===== */
+  .dashboard-wrap { animation: fadeUp 0.35s ease; }
+
+  .dash-summary {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 768px) { .dash-summary { grid-template-columns: repeat(2, 1fr); } }
+
+  .stat-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .stat-label { font-size: 11px; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px; }
+  .stat-value {
+    font-family: 'Space Mono', monospace; font-size: 26px; font-weight: 700;
+    color: var(--orange); line-height: 1;
+  }
+  .stat-sub { font-size: 11px; color: var(--text-muted); }
+
+  .dash-section-title {
+    font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--orange);
+    margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+  }
+  .dash-section-title::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, rgba(255,153,0,0.3), transparent);
+  }
+
+  .chapter-progress-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+  .cp-row {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 18px;
+    display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .cp-row:hover { border-color: var(--orange); }
+  .cp-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+  .cp-bar-wrap { display: flex; align-items: center; gap: 10px; }
+  .cp-bar { flex: 1; height: 5px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+  .cp-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
+  .cp-fill.good { background: var(--green); }
+  .cp-fill.mid  { background: var(--orange); }
+  .cp-fill.low  { background: var(--red); }
+  .cp-fill.none { background: rgba(255,255,255,0.1); }
+  .cp-pct { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+  .cp-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .cp-badge {
+    font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 700; white-space: nowrap;
+  }
+  .cp-badge.done { background: rgba(74,222,128,0.15); color: var(--green); }
+  .cp-badge.tried { background: rgba(255,153,0,0.12); color: var(--orange); }
+  .cp-badge.new { background: rgba(255,255,255,0.06); color: var(--text-muted); }
+
+  .history-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+  .history-row {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 16px;
+    display: flex; align-items: center; gap: 12px; font-size: 13px;
+  }
+  .history-icon { font-size: 16px; flex-shrink: 0; }
+  .history-body { flex: 1; }
+  .history-title { font-weight: 700; margin-bottom: 2px; }
+  .history-meta { font-size: 11px; color: var(--text-muted); }
+  .history-score {
+    font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700;
+    white-space: nowrap;
+  }
+  .history-score.high { color: var(--green); }
+  .history-score.mid  { color: var(--orange); }
+  .history-score.low  { color: var(--red); }
+
+  .streak-row {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 24px;
+  }
+  .streak-dot {
+    width: 28px; height: 28px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700;
+  }
+  .streak-dot.active { background: var(--orange); color: var(--navy); }
+  .streak-dot.today { background: var(--orange-light); color: var(--navy); box-shadow: 0 0 8px var(--orange); }
+  .streak-dot.empty { background: rgba(255,255,255,0.06); color: var(--text-muted); }
+
+  /* chapter sidebar badge */
+  .chapter-item .cp-mini {
+    margin-left: auto; font-size: 10px;
+    font-family: 'Space Mono', monospace; color: var(--text-muted);
+  }
+  .chapter-item .cp-mini.done { color: var(--green); }
+
+  /* reset btn */
+  .btn-danger {
+    background: transparent; color: var(--red);
+    border: 1.5px solid rgba(248,113,113,0.3);
+    font-size: 12px; padding: 8px 16px;
+  }
+  .btn-danger:hover { border-color: var(--red); background: rgba(248,113,113,0.08); }
+
+  /* header stats chip */
+  .header-stats {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,153,0,0.08);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 4px 12px;
+    font-size: 11px; cursor: pointer; transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .header-stats:hover { border-color: var(--orange); background: rgba(255,153,0,0.15); }
+  .header-stats .hs-icon { font-size: 13px; }
+  .header-stats .hs-text { color: var(--text-muted); }
+  .header-stats .hs-val { color: var(--orange); font-weight: 700; font-family: 'Space Mono', monospace; }
+  @media (max-width: 768px) { .header-stats .hs-text { display: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <button class="hamburger" onclick="openDrawer()" aria-label="メニュー">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="logo">Amazon<span>.textbook</span></div>
+  <div class="header-sep"></div>
+  <div class="header-stats" onclick="showDashboard()" title="学習記録を見る">
+    <span class="hs-icon">📊</span>
+    <span class="hs-text">進捗</span>
+    <span class="hs-val" id="header-overall-pct">--</span>
+  </div>
+  <div class="difficulty-bar">
+    <span class="diff-label">難易度：</span>
+    <button class="diff-btn basic active" onclick="setDiff('basic')">基礎</button>
+    <button class="diff-btn standard" onclick="setDiff('standard')">標準</button>
+    <button class="diff-btn advanced" onclick="setDiff('advanced')">応用</button>
+  </div>
+</header>
+
+<div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  <div class="sidebar-title">目次</div>
+  <div class="chapter-item" onclick="showHome();closeDrawer()">
+    <span class="chapter-num">00</span><span class="chapter-name">トップ</span>
+  </div>
+  <div id="drawer-chapters"></div>
+</div>
+
+<div class="layout">
+  <aside>
+    <div class="sidebar-title">目次</div>
+    <div class="chapter-item active" onclick="showHome()">
+      <span class="chapter-num">00</span>
+      <span class="chapter-name">トップ</span>
+    </div>
+    <div id="sidebar-chapters"></div>
+  </aside>
+  <main id="main-content"></main>
+</div>
+
+<nav class="mobile-bottom-nav">
+  <button class="bnav-item active" id="bnav-home" onclick="showHome();updateBnav('home')">
+    <span class="bnav-icon">🏠</span>トップ
+  </button>
+  <button class="bnav-item" id="bnav-learn" onclick="mobileNavLearn()">
+    <span class="bnav-icon">📖</span>インプット
+  </button>
+  <button class="bnav-item" id="bnav-quiz" onclick="mobileNavQuiz()">
+    <span class="bnav-icon">✏️</span>アウトプット
+  </button>
+  <button class="bnav-item" id="bnav-stats" onclick="showDashboard();updateBnav('stats')">
+    <span class="bnav-icon">📊</span>記録
+  </button>
+  <button class="bnav-item" id="bnav-menu" onclick="openDrawer()">
+    <span class="bnav-icon">☰</span>目次
+  </button>
+</nav>
+
+<script>
+// ===== DATA =====
+const chapters = [
+  {
+    id: 1,
+    title: "出店プランと費用構造",
+    desc: "大口・小口の違いと基本コストを理解する",
+    content: {
+      sections: [
+        {
+          title: "出店プランの種類",
+          blocks: [
+            { type: "text", text: "Amazonへの出店には<strong>大口出品</strong>と<strong>小口出品</strong>の2種類があります。事業規模や販売戦略に応じて選択します。" },
+            { type: "table", headers: ["プラン","月額費用","対象","特徴"], rows: [
+              ["大口出品","月4,900円（税抜）","本格的に販売する事業者","カートボックス取得可能・API連携・広告出稿可"],
+              ["小口出品","無料（月49商品まで）","副業・少量販売","1件あたり基本成約料99円が発生"]
+            ]},
+            { type: "highlight", text: "<strong>重要：</strong>月間49品を超えて販売するなら大口の方がコスト効率が高くなります。広告を出稿したい場合は大口必須です。" }
+          ]
+        },
+        {
+          title: "販売手数料の構造",
+          blocks: [
+            { type: "text", text: "Amazonでは販売価格に対して<strong>カテゴリー別の販売手数料</strong>が発生します。" },
+            { type: "table", headers: ["カテゴリー例","手数料率"], rows: [
+              ["家電・PC周辺機器","8%"],
+              ["服・ファッション","10〜15%"],
+              ["食品・飲料","8%"],
+              ["書籍","15%"],
+              ["ホーム・キッチン","10%"],
+              ["おもちゃ・ゲーム","10%"]
+            ]},
+            { type: "highlight", text: "手数料は<strong>販売価格 × 手数料率</strong>で計算。カテゴリーによって8〜15%と幅があります。" }
+          ]
+        }
+      ]
+    },
+    quiz: {
+      basic: [
+        { q: "大口出品の月額費用はいくらですか？", choices: ["月1,980円","月4,900円","月9,800円","無料"], ans: 1, exp: "大口出品の月額費用は4,900円（税抜）です。" },
+        { q: "小口出品で月49品を超えて販売すると何が発生しますか？", choices: ["アカウント停止","追加の基本成約料","自動的に大口に切り替え","ペナルティ費用"], ans: 2, exp: "小口は49品まで無料ですが、超えると1件99円の基本成約料が発生し続けます。" }
+      ],
+      standard: [
+        { q: "月100品を販売する場合、大口と小口どちらが安いですか？", choices: ["大口（4,900円）","小口（99円×100=9,900円）","どちらも同じ","カテゴリーによる"], ans: 0, exp: "100品×99円=9,900円 vs 大口4,900円。大口の方が約5,000円安くなります。" },
+        { q: "Amazonで広告（スポンサープロダクト）を出稿するために必要な条件は？", choices: ["小口でも出稿可能","大口出品が必須","有料プランへの別途申込が必要","売上が月10万円以上"], ans: 1, exp: "広告出稿は大口出品者のみ利用できます。小口では広告機能が使えません。" }
+      ],
+      advanced: [
+        { q: "アパレル商品（Tシャツ）を月200品、平均2,000円で販売した場合の月間販売手数料は？（手数料率15%）", choices: ["30,000円","40,000円","60,000円","24,000円"], ans: 2, exp: "2,000円×15%×200品=60,000円。これに月額4,900円を加えると月間コストは64,900円。" },
+        { q: "カテゴリー制限（要申請）がかかりやすい商品として適切なのは？", choices: ["文具・事務用品","ジュエリー・高級アクセサリー","日用品・消耗品","スポーツ用品"], ans: 1, exp: "ジュエリー・美術品・医薬品・食品など、品質保証や安全性が重要なカテゴリーは出品申請が必要です。" }
+      ]
+    }
+  },
+  {
+    id: 2,
+    title: "FBAとFBM",
+    desc: "物流モデルの違いとコスト設計",
+    content: {
+      sections: [
+        {
+          title: "2つのフルフィルメントモデル",
+          blocks: [
+            { type: "text", text: "Amazonでは商品の<strong>在庫管理・発送方法</strong>として2つのモデルがあります。" },
+            { type: "table", headers: ["モデル","正式名","管理者","特徴"], rows: [
+              ["FBA","Fulfillment by Amazon","Amazon","Amazonが在庫管理・発送・カスタマー対応を代行"],
+              ["FBM","Fulfillment by Merchant","出品者自身","出品者が在庫・発送・返品対応を自己管理"]
+            ]},
+            { type: "highlight", text: "<strong>FBAの強み：</strong>Primeバッジ取得→購買率UP、カートボックス有利、CS対応不要。<strong>FBMの強み：</strong>FBA手数料ゼロ、在庫コントロール自由。" }
+          ]
+        },
+        {
+          title: "FBA手数料の構造",
+          blocks: [
+            { type: "text", text: "FBAを利用すると、<strong>サイズ・重量に応じた手数料</strong>が発生します。主な手数料は以下の2種類です。" },
+            { type: "table", headers: ["手数料種類","概要","目安"], rows: [
+              ["配送代行手数料","ピック→梱包→発送の費用","サイズ区分ごとに設定（例：小型300〜500円）"],
+              ["在庫保管手数料","倉庫に保管する費用","月額・1立方メートルあたりで計算"],
+              ["長期保管手数料","365日超の在庫に発生","通常保管より高額になる"]
+            ]},
+            { type: "highlight", text: "<strong>注意：</strong>FBAは売れ残りリスクがある。在庫回転率を高く維持することが収益性の鍵です。" }
+          ]
+        }
+      ]
+    },
+    quiz: {
+      basic: [
+        { q: "FBAとは何の略ですか？", choices: ["Free Business on Amazon","Fulfillment by Amazon","Fast Buying Action","First Brand Advantage"], ans: 1, exp: "FBA = Fulfillment by Amazon。Amazonが在庫管理・発送を代行するサービスです。" },
+        { q: "FBAを使うとどのバッジが付与されますか？", choices: ["Goldバッジ","Verifiedバッジ","Primeバッジ","Bestバッジ"], ans: 2, exp: "FBAを利用するとPrimeバッジが付与され、Prime会員への無料・翌日配送が可能になります。" }
+      ],
+      standard: [
+        { q: "FBMが有利なケースとして最も適切なのは？", choices: ["大量販売・高回転の商品","大型重量物など特殊サイズの商品","Primeバッジを取得したい商品","初心者が初めて販売する場合"], ans: 1, exp: "大型重量物はFBA手数料が高額になりやすく、FBMの方がコスト効率が良い場合があります。" },
+        { q: "FBA在庫保管手数料が特に高くなる条件は？", choices: ["在庫が少ない時","ハイシーズン（10〜12月）または長期保管","商品単価が低い時","FBMに切り替えた時"], ans: 1, exp: "10〜12月は繁忙期で保管手数料が上がります。また365日超の在庫は長期保管手数料が発生します。" }
+      ],
+      advanced: [
+        { q: "FBA利用の総コスト計算で正しいものは？（販売手数料10%、配送代行費500円、保管費200円、商品原価1,500円、販売価格3,500円）", choices: ["利益：1,300円","利益：950円","利益：800円","利益：650円"], ans: 1, exp: "3,500×10%=350円(手数料)。3,500-350-500-200-1,500=950円が利益です。" },
+        { q: "FBAの在庫回転率を上げるための戦略として最も効果的でないのは？", choices: ["広告でPDPへの流入増加","季節性を考慮した在庫補充","長期保管商品の価格下げ処分","倉庫を多数拠点に分散させる"], ans: 3, exp: "Amazonの倉庫拠点はAmazon側が制御します。出品者が倉庫を選ぶことはできないため、この選択肢は誤りです。" }
+      ]
+    }
+  },
+  {
+    id: 3,
+    title: "Amazon広告の種類",
+    desc: "SP・SB・SDの違いと使い分け戦略",
+    content: {
+      sections: [
+        {
+          title: "3種類の広告フォーマット",
+          blocks: [
+            { type: "text", text: "Amazonの広告は大きく3種類あります。それぞれ<strong>掲載位置・ターゲティング・目的</strong>が異なります。" },
+            { type: "table", headers: ["広告名","略称","掲載位置","主な目的"], rows: [
+              ["スポンサープロダクト","SP","検索結果・商品詳細ページ","個別商品の販売促進（最も基本）"],
+              ["スポンサーブランド","SB","検索結果上部（横長バナー）","ブランド認知・複数商品訴求"],
+              ["スポンサーディスプレイ","SD","Amazon内外・リターゲティング","リーチ拡大・潜在層へのアプローチ"]
+            ]},
+            { type: "highlight", text: "<strong>まずはSP（スポンサープロダクト）から始めるのが基本。</strong>最も費用対効果を測りやすく、初心者向け。" }
+          ]
+        },
+        {
+          title: "広告の課金モデルと重要指標",
+          blocks: [
+            { type: "text", text: "Amazon広告は主に<strong>CPC（クリック課金）</strong>モデルです。重要なKPIを理解しましょう。" },
+            { type: "table", headers: ["指標","意味","目安"], rows: [
+              ["ACOS","広告費÷広告経由売上 × 100","低いほど効率良。カテゴリーにより15〜30%が目安"],
+              ["ROAS","広告経由売上÷広告費","高いほど良。ACOSの逆数の概念"],
+              ["CTR","クリック率（インプレ÷クリック）","0.5%以上あれば平均的"],
+              ["CVR","購買転換率（クリック÷購買）","カテゴリーにより5〜15%が目安"]
+            ]}
+          ]
+        }
+      ]
+    },
+    quiz: {
+      basic: [
+        { q: "SPとは何の略ですか？", choices: ["Special Product","Sponsored Product","Sales Promotion","Search Priority"], ans: 1, exp: "SP = Sponsored Product（スポンサープロダクト）。最も基本的なAmazon広告です。" },
+        { q: "ACOSの計算式として正しいのは？", choices: ["売上÷広告費×100","広告費÷売上×100","クリック数÷インプレッション数","購買数÷クリック数"], ans: 1, exp: "ACOS = 広告費 ÷ 広告経由売上 × 100（%）です。低いほど広告効率が高い。" }
+      ],
+      standard: [
+        { q: "ブランドの認知拡大と複数商品を同時に訴求したい場合、最適な広告フォーマットは？", choices: ["SP（スポンサープロダクト）","SB（スポンサーブランド）","SD（スポンサーディスプレイ）","通常の検索SEO"], ans: 1, exp: "SBは検索結果の上部に横長バナーで複数商品やブランドロゴを表示できます。" },
+        { q: "広告費3万円で広告経由売上が15万円の場合、ACOSは？", choices: ["5%","15%","20%","45%"], ans: 2, exp: "ACOS = 30,000 ÷ 150,000 × 100 = 20%。" }
+      ],
+      advanced: [
+        { q: "リターゲティング（過去に商品を閲覧したユーザーへの再アプローチ）が最も得意な広告は？", choices: ["SP","SB","SD","オーガニック検索"], ans: 2, exp: "SD（スポンサーディスプレイ）はAmazon内外でリターゲティングが可能。購買検討中のユーザーへの再訴求に有効。" },
+        { q: "新商品ローンチ期（レビュー0件・ランキング低い）の広告戦略として最適なのは？", choices: ["広告を停止してオーガニックが育つのを待つ","高ACOS（30〜50%）を許容してSPで積極投資","SBのみに絞って予算を集中","低入札額で広告をかけてACOS最小化を優先"], ans: 1, exp: "ローンチ期は高ACOSを許容してでも販売数を積み上げることが重要。販売速度がSEOにも影響します。" }
+      ]
+    }
+  },
+  {
+    id: 4,
+    title: "Amazon SEOの要素",
+    desc: "検索ランキングを決める6つの要因",
+    content: {
+      sections: [
+        {
+          title: "AmazonのSEOアルゴリズム（A10）",
+          blocks: [
+            { type: "text", text: "Amazonの検索アルゴリズムは<strong>「A10」</strong>と呼ばれ、主に<strong>関連性</strong>と<strong>パフォーマンス</strong>の2軸で順位が決まります。" },
+            { type: "table", headers: ["要因","影響度","最適化のポイント"], rows: [
+              ["商品タイトル","★★★★★","主要KWを前方に配置。200文字以内で自然な文章"],
+              ["箇条書き（Bullet Points）","★★★★","5つの特徴を明確に。KWも自然に含める"],
+              ["A+コンテンツ","★★★","ブランド登録者のみ。比較表・画像で転換率UP"],
+              ["レビュー数と評価","★★★★★","件数・星の数・新鮮さすべてが影響"],
+              ["販売速度（ベロシティ）","★★★★★","売れる商品が上位に表示される好循環"],
+              ["在庫率（在庫切れ防止）","★★★","在庫切れ直前にランキングが落下するため注意"]
+            ]}
+          ]
+        },
+        {
+          title: "タイトル最適化の実例",
+          blocks: [
+            { type: "highlight", text: "<strong>NG例：</strong>「プロテイン ホエイ 1kg」<br><strong>OK例：</strong>「[ブランド名] ホエイプロテイン 1kg ｜ チョコレート風味 ｜ タンパク質25g/回 ｜ 国内製造 ｜ 筋トレ 増量 ダイエット対応」" },
+            { type: "text", text: "検索者が使う<strong>主要キーワード</strong>と<strong>購買動機に関連する語句</strong>を前方に含めることが重要です。ただし詰め込みすぎは可読性を下げます。" }
+          ]
+        }
+      ]
+    },
+    quiz: {
+      basic: [
+        { q: "Amazonの検索アルゴリズムの名称は？", choices: ["A8","A10","SEOマスター","Aランキング"], ans: 1, exp: "AmazonのアルゴリズムはA10と呼ばれています。関連性とパフォーマンスの2軸で評価されます。" },
+        { q: "SEOで最も重要な要因として挙げられているのは？（2つ選んでください的に考えると）", choices: ["A+コンテンツ","レビュー数と評価","箇条書きの文字数","出品者名"], ans: 1, exp: "レビュー数・評価・販売速度・タイトルが特に重要です。レビューは信頼性と転換率に直結します。" }
+      ],
+      standard: [
+        { q: "A+コンテンツを利用できる条件は？", choices: ["大口出品者なら誰でも","ブランド登録（Brand Registry）を完了した出品者","売上が月100万円以上","FBA利用者のみ"], ans: 1, exp: "A+コンテンツはAmazonブランド登録（Brand Registry）を完了した出品者のみ利用できます。" },
+        { q: "在庫切れが発生した場合、SEOへの影響として正しいのは？", choices: ["影響なし","一時的にランキングが上昇する","ランキングが急落しやすい","広告費が免除される"], ans: 2, exp: "在庫切れは販売機会の損失だけでなく、販売速度の低下でランキングが落下します。回復にも時間がかかります。" }
+      ],
+      advanced: [
+        { q: "新商品で競合が強いカテゴリーにおける、初期SEO戦略として最も効果的なのは？", choices: ["最初からビッグキーワードで上位を狙う","ロングテールキーワードで小さな勝利を積み重ね、販売速度を確保する","レビューが集まるまで一切広告を打たない","競合より大幅に安い価格設定のみで対応"], ans: 1, exp: "競合が強い市場ではまずロングテール（ニッチな複合キーワード）でランキングを上げ、販売実績を作ることが効果的。" },
+        { q: "商品タイトルの最適化において最も重要な考え方は？", choices: ["できるだけ多くのキーワードを詰め込む（200文字フル使用）","購買者の検索意図に合った主要KWを前方に配置し、自然な読みやすさを保つ","競合商品と全く同じキーワードを使用する","英語キーワードを優先する"], ans: 1, exp: "タイトルは人間とアルゴリズム両方が読みます。主要KWを前方に置きつつ、自然な文章で読みやすさを確保することが重要。" }
+      ]
+    }
+  }
+];
+
+
+// ===== STATE =====
+let currentDiff = 'basic';
+let currentView = 'home';
+let currentChapter = null;
+let currentTab = 'learn';
+let quizState = { questions: [], current: 0, answered: false, score: 0, wrong: [] };
+
+// ===== PROGRESS STORAGE =====
+let progress = {};
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem('amazon_tb_progress');
+    if (raw) progress = JSON.parse(raw);
+  } catch(e) { progress = {}; }
+}
+function saveProgress() {
+  try { localStorage.setItem('amazon_tb_progress', JSON.stringify(progress)); } catch(e) {}
+}
+function ensureChapter(id) {
+  if (!progress[id]) progress[id] = { attempts: [], learned: false };
+}
+function recordAttempt(chapterId, diff, score, total) {
+  ensureChapter(chapterId);
+  const pct = Math.round(score / total * 100);
+  progress[chapterId].attempts.push({ diff, score, total, pct, date: new Date().toISOString() });
+  saveProgress();
+  updateHeaderStats();
+  renderSidebar();
+  renderDrawer();
+}
+function markLearned(chapterId) {
+  ensureChapter(chapterId);
+  if (!progress[chapterId].learned) { progress[chapterId].learned = true; saveProgress(); }
+}
+function getBestPct(chapterId) {
+  const ch = progress[chapterId];
+  if (!ch || ch.attempts.length === 0) return null;
+  return Math.max(...ch.attempts.map(a => a.pct));
+}
+function getAttemptCount(chapterId) {
+  const ch = progress[chapterId];
+  return ch ? ch.attempts.length : 0;
+}
+function getTotalStats() {
+  let totalAttempts = 0, totalCorrect = 0, totalQ = 0, completedChapters = 0;
+  const activityDays = new Set();
+  chapters.forEach(c => {
+    const ch = progress[c.id]; if (!ch) return;
+    ch.attempts.forEach(a => {
+      totalAttempts++; totalCorrect += a.score; totalQ += a.total;
+      activityDays.add(new Date(a.date).toDateString());
+    });
+    if (getBestPct(c.id) >= 80) completedChapters++;
+  });
+  const overallPct = totalQ > 0 ? Math.round(totalCorrect / totalQ * 100) : null;
+  return { totalAttempts, totalCorrect, totalQ, overallPct, completedChapters, activityDays };
+}
+function updateHeaderStats() {
+  const { overallPct } = getTotalStats();
+  const el = document.getElementById('header-overall-pct');
+  if (el) el.textContent = overallPct !== null ? overallPct + '%' : '--';
+}
+
+// ===== DIFFICULTY =====
+function setDiff(d) {
+  currentDiff = d;
+  document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.diff-btn.' + d).classList.add('active');
+  if (currentView === 'lesson' && currentTab === 'quiz') startQuiz(currentChapter);
+}
+
+// ===== SIDEBAR =====
+function renderSidebar() {
+  const el = document.getElementById('sidebar-chapters');
+  el.innerHTML = chapters.map(c => {
+    const best = getBestPct(c.id);
+    return `
+    <div class="chapter-item ${currentChapter && currentChapter.id === c.id ? 'active' : ''}" onclick="openChapter(${c.id})">
+      <span class="chapter-num">0${c.id}</span>
+      <span class="chapter-name">${c.title}</span>
+      ${best !== null ? `<span class="cp-mini ${best >= 80 ? 'done' : ''}">${best}%</span>` : ''}
+    </div>`;
+  }).join('');
+}
+
+// ===== DASHBOARD =====
+function showDashboard() {
+  currentView = 'dashboard';
+  currentChapter = null;
+  renderSidebar(); renderDrawer(); updateBnav('stats');
+
+  const { totalAttempts, totalQ, totalCorrect, overallPct, completedChapters, activityDays } = getTotalStats();
+  const today = new Date().toDateString();
+
+  const streakDots = Array.from({length: 7}, (_, i) => {
+    const d = new Date(); d.setDate(d.getDate() - (6 - i));
+    return { label: ['日','月','火','水','木','金','土'][d.getDay()], active: activityDays.has(d.toDateString()), isToday: d.toDateString() === today };
+  });
+
+  const allHistory = [];
+  chapters.forEach(c => {
+    const ch = progress[c.id]; if (!ch) return;
+    ch.attempts.forEach(a => allHistory.push({ ...a, chapterId: c.id, chapterTitle: c.title }));
+  });
+  allHistory.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="dashboard-wrap">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div style="font-size:22px;font-weight:900;margin-bottom:4px;">📊 学習ダッシュボード</div>
+          <div style="font-size:13px;color:var(--text-muted);">あなたの進捗と正答率の記録</div>
+        </div>
+        <button class="btn btn-danger" onclick="confirmReset()">記録をリセット</button>
+      </div>
+
+      <div class="dash-summary">
+        <div class="stat-card">
+          <div class="stat-label">総合正答率</div>
+          <div class="stat-value">${overallPct !== null ? overallPct + '%' : '--'}</div>
+          <div class="stat-sub">${totalCorrect} / ${totalQ} 問正解</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">挑戦回数</div>
+          <div class="stat-value">${totalAttempts}</div>
+          <div class="stat-sub">累計テスト回数</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">クリア章数</div>
+          <div class="stat-value">${completedChapters}<span style="font-size:14px;color:var(--text-muted)"> / ${chapters.length}</span></div>
+          <div class="stat-sub">正答率80%以上</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">学習日数</div>
+          <div class="stat-value">${activityDays.size}</div>
+          <div class="stat-sub">アクティブ日数</div>
+        </div>
+      </div>
+
+      <div class="dash-section-title">直近7日間の学習</div>
+      <div class="streak-row">
+        ${streakDots.map(d => `
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div class="streak-dot ${d.isToday ? 'today' : d.active ? 'active' : 'empty'}">${d.active || d.isToday ? '✓' : ''}</div>
+            <div style="font-size:10px;color:var(--text-muted);">${d.label}</div>
+          </div>`).join('')}
+      </div>
+
+      <div class="dash-section-title" style="margin-top:20px;">章別進捗</div>
+      <div class="chapter-progress-list">
+        ${chapters.map(c => {
+          const best = getBestPct(c.id);
+          const cnt = getAttemptCount(c.id);
+          const fillClass = best === null ? 'none' : best >= 80 ? 'good' : best >= 50 ? 'mid' : 'low';
+          const badgeLabel = best === null ? '未挑戦' : best >= 80 ? 'クリア ✓' : cnt + '回挑戦';
+          const badgeClass = best === null ? 'new' : best >= 80 ? 'done' : 'tried';
+          return `
+          <div class="cp-row" onclick="openChapter(${c.id})">
+            <div>
+              <div class="cp-title">Ch.0${c.id} ${c.title}</div>
+              <div class="cp-bar-wrap">
+                <div class="cp-bar"><div class="cp-fill ${fillClass}" style="width:${best !== null ? best : 0}%"></div></div>
+                <div class="cp-pct">${best !== null ? best + '%' : '---'}</div>
+              </div>
+            </div>
+            <div class="cp-badges">
+              <div class="cp-badge ${badgeClass}">${badgeLabel}</div>
+              ${cnt > 0 ? '<div style="font-size:10px;color:var(--text-muted);text-align:right;margin-top:2px;">' + cnt + '回挑戦</div>' : ''}
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+
+      <div class="dash-section-title">挑戦履歴</div>
+      ${allHistory.length === 0 ? '<div style="color:var(--text-muted);font-size:14px;padding:20px 0;text-align:center;">まだ記録がありません。クイズに挑戦してみましょう！</div>' :
+        '<div class="history-list">' +
+        allHistory.slice(0, 20).map(h => {
+          const scoreClass = h.pct >= 80 ? 'high' : h.pct >= 50 ? 'mid' : 'low';
+          const icon = h.pct >= 80 ? '🎉' : h.pct >= 50 ? '📝' : '🔁';
+          const diffLabel = h.diff === 'basic' ? '基礎' : h.diff === 'standard' ? '標準' : '応用';
+          const dateStr = new Date(h.date).toLocaleDateString('ja-JP', { month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit' });
+          return '<div class="history-row">' +
+            '<div class="history-icon">' + icon + '</div>' +
+            '<div class="history-body"><div class="history-title">Ch.0' + h.chapterId + ' ' + h.chapterTitle + '</div>' +
+            '<div class="history-meta">' + diffLabel + ' ・ ' + dateStr + '</div></div>' +
+            '<div class="history-score ' + scoreClass + '">' + h.score + '/' + h.total + '<br><span style="font-size:10px">' + h.pct + '%</span></div>' +
+            '</div>';
+        }).join('') + '</div>'
+      }
+    </div>
+  `;
+  window.scrollTo(0, 0);
+}
+
+function confirmReset() {
+  if (confirm('すべての学習記録をリセットしますか？この操作は取り消せません。')) {
+    progress = {}; saveProgress(); updateHeaderStats(); showDashboard();
+  }
+}
+
+// ===== HOME =====
+function showHome() {
+  currentView = 'home';
+  currentChapter = null;
+  renderSidebar(); renderDrawer(); updateBnav('home');
+  document.getElementById('main-content').innerHTML =
+    '<div class="home-hero">' +
+    '<h1>Amazon完全攻略</h1>' +
+    '<p>出店・物流・広告・SEOまで、Amazonビジネスに必要な知識を体系的に学ぼう。各章でインプット→アウトプットを繰り返し、実践力を身につけます。</p>' +
+    '</div>' +
+    '<div class="chapter-grid">' +
+    chapters.map(c => {
+      const best = getBestPct(c.id);
+      const badge = best !== null
+        ? '<div style="margin-top:12px;font-size:11px;font-weight:700;color:' + (best>=80?'var(--green)':'var(--orange)') + '">' + (best>=80?'✓ クリア':'最高 '+best+'%') + '</div>'
+        : '';
+      return '<div class="chapter-card" onclick="openChapter(' + c.id + ')">' +
+        '<div class="cc-num">Chapter 0' + c.id + '</div>' +
+        '<div class="cc-title">' + c.title + '</div>' +
+        '<div class="cc-desc">' + c.desc + '</div>' +
+        badge + '</div>';
+    }).join('') +
+    '</div>';
+  window.scrollTo(0, 0);
+}
+
+// ===== LESSON =====
+function openChapter(id) {
+  currentChapter = chapters.find(c => c.id === id);
+  currentView = 'lesson';
+  currentTab = 'learn';
+  renderSidebar(); renderDrawer(); updateBnav('learn');
+  markLearned(id);
+  renderLesson();
+  window.scrollTo(0, 0);
+}
+
+function renderLesson() {
+  const c = currentChapter;
+  document.getElementById('main-content').innerHTML =
+    '<div class="lesson-wrap">' +
+    '<div class="lesson-header">' +
+    '<div class="lesson-chapter-badge">Chapter 0' + c.id + '</div>' +
+    '<div><div class="lesson-title">' + c.title + '</div>' +
+    '<div style="color:var(--text-muted);font-size:13px;margin-top:4px;">' + c.desc + '</div></div></div>' +
+    '<div class="tab-bar">' +
+    '<div class="tab ' + (currentTab==='learn'?'active':'') + '" onclick="switchTab(\'learn\')">📖 インプット（講義）</div>' +
+    '<div class="tab ' + (currentTab==='quiz'?'active':'') + '" onclick="switchTab(\'quiz\')">✏️ アウトプット（問題）</div>' +
+    '</div><div id="tab-content"></div></div>';
+  renderTabContent();
+}
+
+function switchTab(tab) { currentTab = tab; renderLesson(); }
+
+function renderTabContent() {
+  const el = document.getElementById('tab-content');
+  if (currentTab === 'learn') {
+    el.innerHTML = currentChapter.content.sections.map(s =>
+      '<div class="content-section"><div class="section-title">' + s.title + '</div>' +
+      s.blocks.map(b => renderBlock(b)).join('') + '</div>'
+    ).join('') +
+    '<div style="margin-top:32px;padding-top:24px;border-top:1px solid var(--border);display:flex;gap:12px;align-items:center;flex-wrap:wrap;">' +
+    '<span style="color:var(--text-muted);font-size:13px;">理解できたら問題に挑戦しましょう</span>' +
+    '<button class="btn btn-primary" onclick="switchTab(\'quiz\')">アウトプットへ →</button></div>';
+  } else { startQuiz(currentChapter); }
+}
+
+function renderBlock(b) {
+  if (b.type === 'text') return '<div class="info-card"><p>' + b.text + '</p></div>';
+  if (b.type === 'highlight') return '<div class="highlight-box">' + b.text + '</div>';
+  if (b.type === 'table') return '<div class="table-wrap"><table><thead><tr>' +
+    b.headers.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' +
+    b.rows.map(r => '<tr>' + r.map(d => '<td>' + d + '</td>').join('') + '</tr>').join('') +
+    '</tbody></table></div>';
+  return '';
+}
+
+// ===== QUIZ =====
+function startQuiz(chapter) {
+  const qs = chapter.quiz[currentDiff];
+  quizState = { questions: qs, current: 0, answered: false, score: 0, wrong: [], chapterId: chapter.id };
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const el = document.getElementById('tab-content');
+  const { questions, current, answered, score } = quizState;
+  if (current >= questions.length) { renderResult(); return; }
+  const q = questions[current];
+  const letters = ['A','B','C','D'];
+  el.innerHTML =
+    '<div class="quiz-wrap">' +
+    '<div class="quiz-progress">' +
+    '<div class="progress-bar"><div class="progress-fill" style="width:' + (current/questions.length*100) + '%"></div></div>' +
+    '<div class="progress-text">' + (current+1) + ' / ' + questions.length + '</div>' +
+    '<div class="score-display">✓ ' + score + '</div></div>' +
+    '<div class="question-card">' +
+    '<div class="diff-tag ' + currentDiff + '">' + (currentDiff==='basic'?'基礎':currentDiff==='standard'?'標準':'応用') + '</div>' +
+    '<div class="question-text">Q' + (current+1) + '. ' + q.q + '</div>' +
+    '<div class="choices">' +
+    q.choices.map((c,i) =>
+      '<button class="choice-btn" id="choice-' + i + '" onclick="selectAnswer(' + i + ')" ' + (answered?'disabled':'') + '>' +
+      '<span class="choice-letter">' + letters[i] + '</span>' + c + '</button>'
+    ).join('') +
+    '</div><div id="feedback"></div></div>' +
+    '<div class="quiz-nav">' +
+    (answered ? '<button class="btn btn-primary" onclick="nextQuestion()">' + (current+1 < questions.length ? '次の問題 →' : '結果を見る →') + '</button>' : '') +
+    '<button class="btn btn-secondary" onclick="switchTab(\'learn\')">← 講義に戻る</button></div></div>';
+}
+
+function selectAnswer(idx) {
+  if (quizState.answered) return;
+  const q = quizState.questions[quizState.current];
+  quizState.answered = true;
+  const correct = idx === q.ans;
+  if (correct) quizState.score++;
+  else quizState.wrong.push(quizState.current);
+  document.querySelectorAll('.choice-btn').forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.ans) btn.classList.add(correct && i === idx ? 'correct' : 'reveal-correct');
+    if (i === idx && !correct) btn.classList.add('wrong');
+  });
+  document.getElementById('feedback').innerHTML =
+    '<div class="answer-feedback ' + (correct?'correct':'wrong') + '">' +
+    '<div class="feedback-icon">' + (correct ? '✅ 正解！' : '❌ 不正解') + '</div>' +
+    '<div class="feedback-exp">' + q.exp + '</div></div>';
+  document.querySelector('.quiz-nav').innerHTML =
+    '<button class="btn btn-primary" onclick="nextQuestion()">' + (quizState.current+1 < quizState.questions.length ? '次の問題 →' : '結果を見る →') + '</button>' +
+    '<button class="btn btn-secondary" onclick="switchTab(\'learn\')">← 講義に戻る</button>';
+}
+
+function nextQuestion() { quizState.current++; quizState.answered = false; renderQuestion(); }
+
+function renderResult() {
+  const { score, questions, chapterId } = quizState;
+  const pct = Math.round(score / questions.length * 100);
+  recordAttempt(chapterId, currentDiff, score, questions.length);
+  const best = getBestPct(chapterId);
+  const msg = pct === 100 ? '🎉 完璧！' : pct >= 80 ? '👏 クリア！' : pct >= 50 ? '📝 もう少し！' : '🔁 復習しよう';
+  document.getElementById('tab-content').innerHTML =
+    '<div class="result-wrap">' +
+    '<div class="result-ring" style="--pct: ' + pct + '%"><div class="result-score">' + pct + '%</div></div>' +
+    '<div class="result-title">' + msg + '</div>' +
+    '<div class="result-sub">' + score + ' / ' + questions.length + ' 問正解</div>' +
+    '<div class="result-breakdown">' +
+    '<div class="breakdown-row"><span>正解数</span><span class="bd-correct">' + score + '問</span></div>' +
+    '<div class="breakdown-row"><span>不正解数</span><span class="bd-wrong">' + (questions.length-score) + '問</span></div>' +
+    '<div class="breakdown-row"><span>難易度</span><span>' + (currentDiff==='basic'?'基礎':currentDiff==='standard'?'標準':'応用') + '</span></div>' +
+    '<div class="breakdown-row"><span>この章の最高スコア</span><span style="color:var(--orange);font-weight:700;font-family:\'Space Mono\',monospace">' + best + '%</span></div>' +
+    '<div class="breakdown-row"><span>この章の挑戦回数</span><span style="color:var(--text-muted)">' + getAttemptCount(chapterId) + '回</span></div>' +
+    '</div>' +
+    '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">' +
+    '<button class="btn btn-primary" onclick="startQuiz(currentChapter)">もう一度挑戦</button>' +
+    '<button class="btn btn-secondary" onclick="switchTab(\'learn\')">講義を復習する</button>' +
+    '<button class="btn btn-secondary" onclick="showDashboard()">📊 記録を見る</button>' +
+    (chapterId < chapters.length ? '<button class="btn btn-secondary" onclick="openChapter(' + (chapterId+1) + ')">次の章へ →</button>' : '') +
+    '</div></div>';
+}
+
+// ===== MOBILE DRAWER =====
+function openDrawer() {
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('drawer-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer() {
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('drawer-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function renderDrawer() {
+  const el = document.getElementById('drawer-chapters');
+  if (!el) return;
+  el.innerHTML = chapters.map(c => {
+    const best = getBestPct(c.id);
+    return '<div class="chapter-item ' + (currentChapter && currentChapter.id === c.id ? 'active' : '') + '" onclick="openChapter(' + c.id + ');closeDrawer()">' +
+      '<span class="chapter-num">0' + c.id + '</span>' +
+      '<span class="chapter-name">' + c.title + '</span>' +
+      (best !== null ? '<span class="cp-mini ' + (best >= 80 ? 'done' : '') + '">' + best + '%</span>' : '') +
+      '</div>';
+  }).join('');
+}
+
+// ===== BOTTOM NAV =====
+function updateBnav(active) {
+  ['home','learn','quiz','stats','menu'].forEach(id => {
+    const el = document.getElementById('bnav-' + id);
+    if (el) el.classList.toggle('active', id === active);
+  });
+}
+function mobileNavLearn() {
+  if (!currentChapter) { openChapter(chapters[0].id); }
+  else { currentTab = 'learn'; renderLesson(); updateBnav('learn'); }
+}
+function mobileNavQuiz() {
+  if (!currentChapter) {
+    openChapter(chapters[0].id);
+    setTimeout(() => { currentTab = 'quiz'; renderLesson(); }, 50);
+  } else { currentTab = 'quiz'; renderLesson(); updateBnav('quiz'); }
+}
+
+// ===== INIT =====
+loadProgress();
+renderSidebar();
+renderDrawer();
+updateHeaderStats();
+showHome();
+</script>
+</body>
+</html>
